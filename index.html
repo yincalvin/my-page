@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>孩子学习指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-soft: #2d2d4a;
+    --paper: #f7f4ef;
+    --paper-warm: #ede8e0;
+    --accent: #c0392b;
+    --accent-soft: #e8d5d3;
+    --gold: #b5861a;
+    --gold-soft: #f0e6cc;
+    --teal: #1a6b6b;
+    --teal-soft: #d0e8e8;
+    --sage: #4a6741;
+    --sage-soft: #dde8db;
+    --border: rgba(26,26,46,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 24px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(192,57,43,0.15);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(181,134,26,0.1);
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(247,244,239,0.6);
+    line-height: 1.6;
+  }
+
+  /* NAV TABS */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 14px 8px;
+    border: none;
+    background: transparent;
+    color: rgba(247,244,239,0.45);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .nav-btn.active {
+    color: var(--paper);
+  }
+
+  .nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 20%; right: 20%;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 0 0 80px; }
+  .section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    margin: 16px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(26,26,46,0.06);
+  }
+
+  .card-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .card-body { padding: 16px 20px 20px; }
+
+  /* SECTION INTRO */
+  .section-intro {
+    margin: 16px 16px 0;
+    padding: 16px 20px;
+    background: var(--ink);
+    border-radius: 16px;
+    color: var(--paper);
+  }
+
+  .section-intro p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(247,244,239,0.8);
+  }
+
+  /* INFO BLOCKS */
+  .info-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .info-row:last-child { margin-bottom: 0; }
+
+  .info-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .info-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+
+  .highlight p {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  .highlight strong { color: var(--gold); }
+
+  /* SUCCESS CASE */
+  .success-case {
+    background: var(--sage-soft);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+
+  .success-case .case-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .success-case p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .stat {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--sage);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(26,26,46,0.5);
+    margin-top: 2px;
+  }
+
+  /* TWO PROBLEM TYPES */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .problem-card {
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .problem-card.type-a {
+    background: var(--teal-soft);
+    border: 1.5px solid rgba(26,107,107,0.2);
+  }
+
+  .problem-card.type-b {
+    background: var(--accent-soft);
+    border: 1.5px solid rgba(192,57,43,0.2);
+  }
+
+  .problem-card .ptype {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .type-a .ptype { color: var(--teal); }
+  .type-b .ptype { color: var(--accent); }
+
+  .problem-card .psubject {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .problem-card .pdesc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* FOUR GAPS */
+  .gap-list { margin: 4px 0; }
+
+  .gap-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .gap-item:last-child { border-bottom: none; }
+
+  .gap-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .gap-content {}
+  .gap-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .gap-desc {
+    font-size: 13px;
+    color: rgba(26,26,46,0.6);
+    line-height: 1.6;
+  }
+
+  /* ACTION ITEMS */
+  .priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .p1 { background: #fde8e8; color: var(--accent); }
+  .p2 { background: var(--gold-soft); color: var(--gold); }
+  .p3 { background: var(--teal-soft); color: var(--teal); }
+  .p4 { background: var(--sage-soft); color: var(--sage); }
+  .p5 { background: var(--paper-warm); color: var(--ink-soft); }
+
+  .action-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .action-why {
+    font-size: 12.5px;
+    color: rgba(26,26,46,0.55);
+    margin-bottom: 14px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .step-list { margin: 0; }
+
+  .step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+
+  .step:last-child { margin-bottom: 0; }
+
+  .step-arrow {
+    color: var(--accent);
+    font-size: 16px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .step-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  .step-text strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* CHECKLIST */
+  .checklist { margin: 0; }
+
+  .check-item {
+    display: flex;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+    cursor: pointer;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    background: white;
+  }
+
+  .check-item.done .check-box {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+
+  .check-item.done .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .check-item.done .check-label {
+    text-decoration: line-through;
+    color: rgba(26,26,46,0.35);
+  }
+
+  .check-label {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    transition: all 0.2s;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 20px;
+  }
+
+  /* SUMMARY CARD */
+  .summary-card {
+    margin: 16px;
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 24px 20px;
+    color: var(--paper);
+  }
+
+  .summary-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    margin-bottom: 14px;
+    color: var(--gold);
+  }
+
+  .summary-card p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(247,244,239,0.82);
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    padding: 20px 16px 4px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(26,26,46,0.4);
+    font-weight: 500;
+  }
+
+  /* COMPARE TABLE */
+  .compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .compare th {
+    padding: 10px 12px;
+    text-align: left;
+    background: var(--paper-warm);
+    font-weight: 500;
+    font-size: 12px;
+    color: rgba(26,26,46,0.6);
+  }
+
+  .compare td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .compare tr:last-child td { border-bottom: none; }
+
+  .compare .wrong { color: rgba(26,26,46,0.35); }
+  .compare .right { color: var(--teal); font-weight: 500; }
+
+  /* ANIMATION */
+  .section.active .card {
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .section.active .card:nth-child(2) { animation-delay: 0.05s; }
+  .section.active .card:nth-child(3) { animation-delay: 0.1s; }
+  .section.active .card:nth-child(4) { animation-delay: 0.15s; }
+  .section.active .card:nth-child(5) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .progress-bar-wrap {
+    background: var(--paper-warm);
+    border-radius: 4px;
+    height: 6px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--sage);
+  }
+
+  .score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .score-label { font-size: 13px; color: var(--ink-soft); }
+  .score-val { font-size: 13px; font-weight: 500; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">家长行动指南</div>
+  <h1>帮助孩子走出<br>学习困境</h1>
+  <p class="hero-sub">初一男孩 · 12岁 · 重点班 · 系统分析与行动计划</p>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('info')">信息总结</button>
+  <button class="nav-btn" onclick="showSection('analysis')">深度分析</button>
+  <button class="nav-btn" onclick="showSection('actions')">行动计划</button>
+  <button class="nav-btn" onclick="showSection('checklist')">执行清单</button>
+</nav>
+
+<!-- ==================== SECTION 1: INFO ==================== -->
+<div id="info" class="section active">
+
+  <div class="section-title">基本情况</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#f0e6cc">📋</div>
+      <div class="card-title">孩子基本画像</div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">12岁男孩，初一，就读重点班</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">小学成绩拔尖，进入初中后滑落至<strong>中等甚至中等偏下</strong></div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">学校社交良好，有要好的朋友圈，融入不错</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">对乒乓球有真实热情，在乎输赢，愿意持续投入</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">明确知道自己想要取得更好的成绩</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fde8e8">📚</div>
+      <div class="card-title">学业表现</div>
+    </div>
+    <div class="card-body">
+      <div class="problem-grid">
+        <div class="problem-card type-a">
+          <div class="ptype">第一类问题</div>
+          <div class="psubject">数学 · 英语</div>
+          <div class="pdesc">非受迫性失误一贯出现，审题不到位，流程缺失</div>
+        </div>
+        <div class="problem-card type-b">
+          <div class="ptype">第二类问题</div>
+          <div class="psubject">文史地生</div>
+          <div class="pdesc">得分率普遍偏低，背了知识点但考试仍然失分</div>
+        </div>
+      </div>
+
+      <div class="success-case">
+        <div class="case-label">✦ 唯一成功案例：历史科目</div>
+        <p>补习老师激发兴趣后，孩子认真备考，成绩显著提升。这是整个分析最重要的数据点。</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">74%</div>
+            <div class="stat-label">上学期期末</div>
+          </div>
+          <div class="stat" style="display:flex;align-items:center;justify-content:center;background:transparent">
+            <span style="font-size:20px;color:var(--sage)">→</span>
+          </div>
+          <div class="stat">
+            <div class="stat-num">91%</div>
+            <div class="stat-label">本学期期中</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-row" style="margin-top:12px"><div class="info-dot"></div><div class="info-text">英语错题重做任务，执行质量低，老师评B；自身无法判断做得好不好</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#d0e8e8">⏰</div>
+      <div class="card-title">时间结构</div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">工作日：晚8点至10点半，实际有效学习约<strong>1.5至2小时</strong></div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">周末：补习班 + 完成作业，自主学习时间少</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">补习班：语数英道法历史五科，每周各一次，<strong>孩子愿意去，状态好</strong></div></div>
+      <div class="highlight">
+        <p>时间不少，但<strong>被动完成任务</strong>而非主动攻克目标。时间存在，使用方式需要改变。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#dde8db">🏠</div>
+      <div class="card-title">家庭与沟通现状</div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">妈妈是主要管理者，检查作业、督促学习</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">孩子回应以<strong>沉默</strong>，非主动抵触，而是对自身状态真正茫然</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">亲子关于学习的沟通基本单向，孩子无法有效表达感受</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">家长在孩子面前有长时间看手机的习惯</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== SECTION 2: ANALYSIS ==================== -->
+<div id="analysis" class="section">
+
+  <div class="section-intro">
+    <p>这个孩子的问题不是单一维度的，是<strong style="color:white">三个层面叠加</strong>，相互强化，形成了一个自我封闭的困境。</p>
+  </div>
+
+  <div class="section-title">两类完全不同的学业问题</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#d0e8e8">🔢</div>
+      <div class="card-title">第一类：数学·英语 — 认知流程问题</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:12px">小学靠天赋和快速反应拔尖，从未被迫建立完整的做题流程。大脑习惯了"扫一眼→感觉懂了→动笔"，进入初中就系统性失效。</p>
+
+      <div class="highlight">
+        <p><strong>关键证据：</strong>英语错题重做任务，认知上完全理解要求，执行质量仍然是B。不是态度懈怠，而是<strong>没有内部质量标准</strong>——做完就是"做了"，无法判断好不好。</p>
+      </div>
+
+      <table class="compare">
+        <tr><th>表面看起来</th><th>实际上</th></tr>
+        <tr><td class="wrong">粗心大意</td><td class="right">稳定的行为模式，不是偶发</td></tr>
+        <tr><td class="wrong">态度不认真</td><td class="right">从未建立过"慢流程"</td></tr>
+        <tr><td class="wrong">补习没效果</td><td class="right">补了知识，没改变处理方式</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fde8e8">📖</div>
+      <div class="card-title">第二类：文史地生 — 记忆提取与理解应用</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:12px">他的背诵方法本身是对的（读、记、默写），历史74%→91%已经证明。问题不在方法，而在：</p>
+
+      <div class="gap-list">
+        <div class="gap-item">
+          <div class="gap-num">1</div>
+          <div class="gap-content">
+            <div class="gap-title">考题考理解，不是复述知识点</div>
+            <div class="gap-desc">背住了"是什么"，题目问"为什么"或"说明了什么"，答不出来</div>
+          </div>
+        </div>
+        <div class="gap-item">
+          <div class="gap-num">2</div>
+          <div class="gap-content">
+            <div class="gap-title">短期记忆，考场提取失败</div>
+            <div class="gap-desc">以为记住了，实际上只是短暂记住了，考场一紧张就忘</div>
+          </div>
+        </div>
+        <div class="gap-item">
+          <div class="gap-num">3</div>
+          <div class="gap-content">
+            <div class="gap-title">知识点碎片化，没有结构</div>
+            <div class="gap-desc">单独背每个点，不理解它们的关系，换个角度问就不会了</div>
+          </div>
+        </div>
+        <div class="gap-item">
+          <div class="gap-num">4</div>
+          <div class="gap-content">
+            <div class="gap-title">缺少兴趣触发</div>
+            <div class="gap-desc">历史成功的关键是兴趣先被激活，其他科目缺这个触发点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">目标与行动之间的四个断裂</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#f0e6cc">🔗</div>
+      <div class="card-title">他知道想要好成绩，但为何做不到？</div>
+    </div>
+    <div class="card-body">
+      <div class="gap-list">
+        <div class="gap-item">
+          <div class="gap-num" style="background:var(--accent)">1</div>
+          <div class="gap-content">
+            <div class="gap-title">目标没有转化为标准</div>
+            <div class="gap-desc">"想要好成绩"是方向，不是标准。听过优秀同学的经验，但对他来说仍然模糊</div>
+          </div>
+        </div>
+        <div class="gap-item">
+          <div class="gap-num" style="background:var(--accent)">2</div>
+          <div class="gap-content">
+            <div class="gap-title">标准无法转化为行动</div>
+            <div class="gap-desc">知道"应该认真审题"，但不知道认真审题在操作层面是什么样子</div>
+          </div>
+        </div>
+        <div class="gap-item">
+          <div class="gap-num" style="background:var(--accent)">3</div>
+          <div class="gap-content">
+            <div class="gap-title">行动无法持续</div>
+            <div class="gap-desc">累了、困了、想玩了，目标被当下状态淹没。没有外部结构支撑持续行动</div>
+          </div>
+        </div>
+        <div class="gap-item">
+          <div class="gap-num" style="background:var(--accent)">4</div>
+          <div class="gap-content">
+            <div class="gap-title">行动与结果之间因果模糊</div>
+            <div class="gap-desc">不清楚"我做了什么"和"考得好不好"之间的关系。反馈回路是断的</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">最底层的根本问题</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fde8e8">🔍</div>
+      <div class="card-title">自我觉察能力几乎为零</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:14px">这是所有问题共同的土壤。他对自己的内部状态高度茫然：</p>
+
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">无法表达对学习的真实感受——不是不愿意说，是真的不知道</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">无法判断自己的执行质量——做完了不知道好不好</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">无法觉察自己是否真正理解了知识点</div></div>
+      <div class="info-row"><div class="info-dot"></div><div class="info-text">对自己想要什么、在乎什么，没有清晰的意识</div></div>
+
+      <div class="highlight" style="margin-top:14px">
+        <p>小学的成功<strong>不需要</strong>自我觉察，补习班的模式也<strong>不需要</strong>——他从来没有被要求停下来问自己"我真的懂了吗"。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3>历史案例的启示</h3>
+    <p>兴趣激活之后，他不需要被督促，不需要外部结构，目标和行动自然连接。这说明问题的核心不是能力，而是<strong style="color:#f0c040">触发机制</strong>。这个闭环可以被复制到其他科目。</p>
+  </div>
+
+</div>
+
+<!-- ==================== SECTION 3: ACTIONS ==================== -->
+<div id="actions" class="section">
+
+  <div class="section-intro">
+    <p>按优先级排序。<strong style="color:white">关系先于方法，方法先于内容。</strong>顺序很重要，不要跳步。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#dde8db">⭐</div>
+      <div class="card-title">优先级一：以历史为模型，复制兴趣触发</div>
+    </div>
+    <div class="card-body">
+      <div class="priority-badge p1">最高优先级 · 立即开始</div>
+      <div class="action-why">历史74%→91%是唯一被验证的成功路径，投入产出比最高</div>
+
+      <div class="step-list">
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>找出历史老师做对了什么：</strong>是讲故事的方式、还是把知识和现实连接？把这个触发逻辑告诉道法、地理、生物的补习老师</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>在家用提问激活好奇心：</strong>不是说教，是埋问题。比如"你知道为什么新疆的瓜特别甜吗？"不要求他回答，只是埋下一个问题</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>找到他有天然兴趣的学科，立刻重点投入，</strong>作为建立"学习上我也能行"这个信念的第一个突破口</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fde8e8">📖</div>
+      <div class="card-title">优先级二：文史地生的有效备考结构</div>
+    </div>
+    <div class="card-body">
+      <div class="priority-badge p2">高优先级 · 下次考试前建立</div>
+      <div class="action-why">背诵方法对，问题在记忆深度和理解应用层面，加两个关键环节</div>
+
+      <div class="step-list">
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>背完后加"自我提问"：</strong>合上复习要点，问自己"这个知识点可能怎么考？如果出一道题，题目会是什么？"然后自己回答</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>建立知识点之间的连接：</strong>背完一组要点，问"这几个点之间有什么关系？"用几句话或简单思维导图写下来</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>备考时间提前一周，</strong>不能只靠考前突击。每个文史类科目考前一周开始有计划地复盘</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text">以上方法<strong>通过补习老师传递</strong>，不由家长直接教——他在补习班的接受度更高</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#d0e8e8">🔢</div>
+      <div class="card-title">优先级三：数学英语的慢流程训练</div>
+    </div>
+    <div class="card-body">
+      <div class="priority-badge p3">重要 · 需要亲子关系配合</div>
+      <div class="action-why">非受迫性失误根源是没有内部质量标准，需要让他看见"做到位"长什么样</div>
+
+      <div class="step-list">
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>用英语错题重做作为切入点：</strong>在他状态好时，坐下来一起做一道题。家长出声示范："我先看题目问什么…我在文章里找这一句…依据是这里，因为…我把它圈出来"</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text">示范完让他独立做下一道，做完只问一个问题：<strong>"你觉得你找到依据了吗？你怎么知道？"</strong>不评价结果</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>请补习老师让他讲题：</strong>不是老师讲他听，而是他讲给老师听。讲不清楚的地方就是真正没掌握的地方</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>做完一道题，停三秒，问自己：</strong>"我确定吗？我能说出为什么吗？"先从容易出错的题型开始练习</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#f0e6cc">⏱️</div>
+      <div class="card-title">优先级四：重构时间使用方式</div>
+    </div>
+    <div class="card-body">
+      <div class="priority-badge p4">重要 · 逐步建立</div>
+      <div class="action-why">时间从任务驱动变为目标驱动，把判断权还给他</div>
+
+      <div class="step-list">
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>每周开始时，让他自己判断：</strong>这周哪个科目最需要花时间，为什么。家长只听，最多问"上周哪里没搞定"</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>补习班从五科调整为三科重点：</strong>保留数学、英语、历史，道法地生补习阶段性减少。集中资源，建立突破体验</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>每晚留最后20分钟：</strong>不做新作业，只做一件事——回顾今天学了什么，有没有哪里没搞懂。这是建立自我觉察的日常练习</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#ede8e0">🏠</div>
+      <div class="card-title">优先级五：调整家庭角色</div>
+    </div>
+    <div class="card-body">
+      <div class="priority-badge p5">长期建设 · 需要家长自我调整</div>
+      <div class="action-why">前四个优先级的落地都依赖于家庭关系的改善</div>
+
+      <div class="step-list">
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>停止在家检查作业，</strong>这个职能完全移交补习老师。不再发起关于学习质量的评价性对话</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>把问题从评判变为好奇：</strong>"历史老师最近讲到哪了，有没有你觉得有意思的地方？"而不是"作业做完了吗？"</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>用乒乓球建立真正的对话：</strong>真心问他怎么练到现在这个水平、和谁打最有挑战。让他自己说出"输了很多次才变好"——不要立刻类比到学习上</div>
+        </div>
+        <div class="step">
+          <div class="step-arrow">→</div>
+          <div class="step-text"><strong>家长减少在孩子面前看手机。</strong>不需要解释，直接做。双重标准是无声的，但他感受得到</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3>一句话总结</h3>
+    <p>这个孩子有能力、有目标、有热情——历史74%→91%已经证明了一切。他缺的不是潜力，而是<strong style="color:#f0c040">一套把潜力转化为稳定表现的内部系统</strong>。家长现在能做的最重要的事，是用历史的成功为起点，帮他把这套系统一步步建立起来，而不是替他运转这套系统。</p>
+  </div>
+
+</div>
+
+<!-- ==================== SECTION 4: CHECKLIST ==================== -->
+<div id="checklist" class="section">
+
+  <div class="section-intro">
+    <p>点击每一项标记完成。按优先级从高到低排列，从第一项开始。</p>
+  </div>
+
+  <div class="section-title">本周立即行动</div>
+
+  <div class="card">
+    <div class="card-body" style="padding-top:8px;padding-bottom:8px">
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">找历史补习老师谈一次：他具体做了什么激发了孩子的兴趣？</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">把这个触发方式分享给道法、地理、生物的补习老师</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">找一个孩子状态好的时机，和他一起做一道英语错题，家长出声示范完整流程</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">请数学和英语补习老师安排"孩子讲题给老师听"的环节</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">在孩子打完乒乓球后，真心问他怎么练到现在这个水平</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">本月建立</div>
+
+  <div class="card">
+    <div class="card-body" style="padding-top:8px;padding-bottom:8px">
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">停止在家检查作业，移交给补习老师</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">每周一次：让孩子自己判断这周哪个科目最需要花时间</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">每晚留最后20分钟给孩子自我回顾（不做新作业）</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">文史科目备考提前一周开始，加入"自我提问"和"建立连接"两个环节</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">补习班从五科调整：重点保留数学、英语、历史</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">家长开始减少在孩子面前看手机的时间（直接做，不解释）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">长期持续</div>
+
+  <div class="card">
+    <div class="card-body" style="padding-top:8px;padding-bottom:8px">
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">每隔几天问一次："这周有没有哪道题做出来你觉得挺顺的？"（关注成功体验，不是失误）</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">用具体问题替代抽象评判："你觉得哪个老师上课你最容易走神？"</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">找到孩子有天然兴趣的学科，制造一次"我以前不会，现在会了"的体验</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label">持续观察：孩子自己对执行质量的判断是否在提高？</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--paper-warm)">
+    <div class="card-body">
+      <p style="font-size:13px;color:rgba(26,26,46,0.55);line-height:1.7;text-align:center">
+        现在最难执行的不是方法，<br>是家长自己的焦虑管理。<br>
+        <strong style="color:var(--ink-soft)">成绩是结果，觉察是起点。</strong>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+  }
+</script>
+
+</body>
+</html>
